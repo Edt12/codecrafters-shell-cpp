@@ -1,17 +1,22 @@
-#include "Command.h"
+#include "Commands/Command.h"
 #include "Parser.h"
 #include "Register.h"
+#include <cstdlib>
 #include <iostream>
 #include <memory>
 #include <string>
+#include <vector>
+#include "utils.h"
 int main(int argc, char **argv) {
-    int currentArg = 0;
-    while (currentArg < argc) {
-        std::cout << argv[currentArg] << "\n";
-        currentArg++;
-    }
+    
     std::unique_ptr<Parser> parser = std::make_unique<Parser>(4);
     registerCommands(parser.get());
+    std::cout << getenv("PATH") << "\n \n";
+
+    std::vector<std::string> parsedPaths = utils::parsePathVariable();
+    for (std::string filePaths : parsedPaths) {
+        std::cout << filePaths << "\n";
+    }
     while (true) {
 
         std::string input;

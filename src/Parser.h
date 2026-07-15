@@ -2,8 +2,8 @@
  * Purpose of class - decide what command to actually call and output an enum to main
  */
 #pragma once
-#include "Command.h"
-#include "ECommand.hpp"
+#include "Commands/Command.h"
+#include "Commands/ECommand.hpp"
 #include <memory>
 #include <string>
 #include <unordered_map> 

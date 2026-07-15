@@ -1,8 +1,6 @@
 #include "Parser.h"
-#include "Command.h"
-#include "hasArgs.h"
-#include <memory>
-#include <utility>
+#include "Commands/Command.h"
+#include "Commands/hasArgs.h"
 
 Parser::Parser(int maxCommandLength) {
   this->maxCommandLength = maxCommandLength;

@@ -11,12 +11,12 @@ int main(int argc, char **argv) {
     
     std::unique_ptr<Parser> parser = std::make_unique<Parser>(4);
     registerCommands(parser.get());
-    std::cout << getenv("PATH") << "\n \n";
+    //std::cout << getenv("PATH") << "\n \n";
 
-    std::vector<std::string> parsedPaths = utils::parsePathVariable();
-    for (std::string filePaths : parsedPaths) {
-        std::cout << filePaths << "\n";
-    }
+    //std::vector<std::string> parsedPaths = utils::parsePathVariable();
+    //for (std::string filePaths : parsedPaths) {
+      //  std::cout << filePaths << "\n";
+    //}
     while (true) {
 
         std::string input;

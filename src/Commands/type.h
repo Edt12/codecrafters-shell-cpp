@@ -23,4 +23,5 @@ class type : public BuiltIn ,public hasArgs{
 
     void setArgs(std::string args) override;
 
+    std::string getExecutable(std::string );
 };

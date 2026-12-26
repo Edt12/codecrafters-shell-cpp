@@ -45,7 +45,7 @@ std::string type::getExecutable(std::string name) {
     for (const std::string& filePath : parsedPaths) {
         if (std::filesystem::exists(filePath)) {
             for (const auto& direntry : std::filesystem::directory_iterator(filePath)) {
-                if (name == "owl") {
+                if (name == "my_exe") {
                     printf("filepath, %s", direntry.path().string().c_str());
                 }
                 if (std::filesystem::is_regular_file(direntry.path())) {

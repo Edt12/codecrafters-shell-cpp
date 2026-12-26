@@ -21,10 +21,7 @@ type::~type(){
      if(command == nullptr){
          std::string filepath = getExecutable(this->args);
          if (!filepath.empty()) {
-             if (access(filepath.c_str(),X_OK) == 0) {
-                 std::cout << this->args << " is " << filepath << std::endl;
-
-             }
+             std::cout << this->args << " is " << filepath << std::endl;
          }else {
              std::cout<<this->args<<": not found" << "\n";
          }
@@ -45,13 +42,13 @@ std::string type::getExecutable(std::string name) {
     for (const std::string& filePath : parsedPaths) {
         if (std::filesystem::exists(filePath)) {
             for (const auto& direntry : std::filesystem::directory_iterator(filePath)) {
-                if (name == "my_exe") {
-                    printf("filepath, %s", direntry.path().string().c_str());
-                }
                 if (std::filesystem::is_regular_file(direntry.path())) {
                     //std::cout << direntry.path().filename();
                     if (direntry.path().filename() == name) {
-                        return direntry.path().string();
+                        if (access(direntry.path().c_str(),X_OK) == 0) {
+                            return direntry.path().string();
+
+                        }
                     }
                 }
             }

@@ -23,6 +23,7 @@ type::~type(){
          if (!filepath.empty()) {
              if (access(filepath.c_str(),X_OK) == 0) {
                  std::cout << this->args << " is " << filepath << std::endl;
+
              }
          }else {
              std::cout<<this->args<<": not found" << "\n";
@@ -45,7 +46,7 @@ std::string type::getExecutable(std::string name) {
         if (std::filesystem::exists(filePath)) {
             for (const auto& direntry : std::filesystem::directory_iterator(filePath)) {
 
-                //std::cout << "filepath " << direntry.path().string() << std::endl;
+                std::cout << "filepath " << direntry.path().string() << std::endl;
                 if (std::filesystem::is_regular_file(direntry.path())) {
                     //std::cout << direntry.path().filename();
                     if (direntry.path().filename() == name) {

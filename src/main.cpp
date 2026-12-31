@@ -73,7 +73,7 @@ static void executeExternalCommand(std::string input) {
 
     if (pid == 0) {
         if (execv(commandPath.c_str(),charCommands.data()) == -1) {
-            std::cout << "ERROR: " << errno << std::endl;
+            std::cout << input << ": command not found" << "\n";
         }
     }else if (pid == -1){
         std::cout << "Failed to create process"<< std::endl;

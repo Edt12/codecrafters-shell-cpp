@@ -22,7 +22,6 @@ static std::vector<std::string> parseExternalCommand(std::string input) {
     int j = 0;
     for (int i = 0; i <= input.length(); i++) {
         if (input[i] == ' ' || i == input.length()) {
-            std::cout << "i : " <<  i << " j: " << j << std::endl ;
             commandsWithArgs.push_back(input.substr(j,i - j));
             j = i + 1;
         }

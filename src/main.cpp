@@ -67,7 +67,6 @@ static void executeExternalCommand(std::string input) {
     std::vector<char*> charCommands = std::vector<char*>();
     for (auto& args : commandsWithArgs ) {
         charCommands.push_back(args.data());
-        std::cout << args.data()<< "\n";
     }
     charCommands.push_back(nullptr);
     pid_t pid = fork();

@@ -1,3 +1,6 @@
+#include <assert.h>
+#include <complex>
+
 #include "Commands/Command.h"
 #include "Parser.h"
 #include "Register.h"
@@ -19,7 +22,8 @@ static std::vector<std::string> parseExternalCommand(std::string input) {
     int j = 0;
     for (int i = 0; i <= input.length(); i++) {
         if (input[i] == ' ' || i == input.length()) {
-            commandsWithArgs.push_back(input.substr(j,i));
+            std::cout << "i : " <<  i << " j: " << j << std::endl ;
+            commandsWithArgs.push_back(input.substr(j,i - j));
             j = i + 1;
         }
     }
@@ -64,6 +68,7 @@ static void executeExternalCommand(std::string input) {
     std::vector<char*> charCommands = std::vector<char*>();
     for (auto& args : commandsWithArgs ) {
         charCommands.push_back(args.data());
+        std::cout << args.data()<< "\n";
     }
     charCommands.push_back(nullptr);
     pid_t pid = fork();

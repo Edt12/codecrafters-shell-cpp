@@ -12,7 +12,7 @@
 #include <unistd.h>
 #include <vector>
 #include "utils.h"
-#include <sys/wait.h> // for wait()
+#include <sys/wait.h>
 
 
 
@@ -36,7 +36,7 @@ static std::string findExternalCommand(const std::string &name) {
     std::vector<std::string> parsedPaths = utils::parsePathVariable();
     for (const std::string& filePath : parsedPaths) {
         if (std::filesystem::exists(filePath)) {
-            for (const auto& direntry : std::filesystem::directory_iterator(filePath)) {
+            for (const auto & direntry : std::filesystem::directory_iterator(filePath)) {
                 if (std::filesystem::is_regular_file(direntry.path())) {
                     //std::cout << direntry.path().filename();
                     if (direntry.path().filename() == name) {
@@ -54,7 +54,7 @@ static std::string findExternalCommand(const std::string &name) {
 
 }
 
-static bool executeExternalCommand(std::string input) {
+static void executeExternalCommand(std::string input) {
     std::vector<std::string> commandsWithArgs = parseExternalCommand(input);
     std::string commandPath = "";
     if (!commandsWithArgs.empty()) {
@@ -62,7 +62,6 @@ static bool executeExternalCommand(std::string input) {
 
     }else {
         std::cout << input << ": not found" << "\n";
-        return false;
     }
     std::vector<char*> charCommands = std::vector<char*>();
     for (auto& args : commandsWithArgs ) {
@@ -79,14 +78,10 @@ static bool executeExternalCommand(std::string input) {
         }
     }else if (pid == -1){
         std::cout << "Failed to create process"<< std::endl;
-        return false;
     }else {
         int status;
         waitpid(pid, &status, 0);
     }
-
-    return true;
-
 
 }
 

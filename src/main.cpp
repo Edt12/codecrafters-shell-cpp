@@ -111,7 +111,6 @@ int main(int argc, char **argv) {
         std::getline(std::cin, input);
 
         if (input == "exit") {
-            std::cout << "exit triggered" << std::endl;
             break;
         }else {
             std::unique_ptr<Command> command = parser->Parse(input);

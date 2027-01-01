@@ -5,7 +5,7 @@
 #include "BuiltIn.h"
 #include "Command.h"
 
-PWD::PWD():BuiltIn("PWD"){
+PWD::PWD():BuiltIn("pwd"){
 }
 
 PWD::~PWD(){

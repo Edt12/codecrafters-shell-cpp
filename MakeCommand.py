@@ -21,7 +21,7 @@ if(sys.argv[2] == True):
 
     headerFileContent = template.render(name=sys.argv[1])
 
-    filename ="src/" + sys.argv[1] + ".cpp" 
+    filename ="src/" + sys.argv[1] + ".cpp"
     with open(filename, mode="w", encoding="utf-8") as message:
         message.write(headerFileContent)
         print(f"... wrote {sys.argv[1]}")
@@ -32,7 +32,7 @@ else:
 
     headerFileContent = template.render(name=sys.argv[1])
 
-    filename ="src/" + sys.argv[1] + ".h"
+    filename ="src/Commands/" + sys.argv[1] + ".h"
     with open(filename, mode="w", encoding="utf-8") as message:
         message.write(headerFileContent)
         print(f"... wrote {sys.argv[1]}")
@@ -42,7 +42,7 @@ else:
 
     headerFileContent = template.render(name=sys.argv[1])
 
-    filename ="src/" + sys.argv[1] + ".cpp" 
+    filename ="src/Commands/" + sys.argv[1] + ".cpp"
     with open(filename, mode="w", encoding="utf-8") as message:
         message.write(headerFileContent)
         print(f"... wrote {sys.argv[1]}")

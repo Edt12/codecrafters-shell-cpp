@@ -54,7 +54,7 @@ static std::string findExternalCommand(const std::string &name) {
 
 }
 
-static void executeExternalCommand(std::string input) {
+static bool executeExternalCommand(std::string input) {
     std::vector<std::string> commandsWithArgs = parseExternalCommand(input);
     std::string commandPath = "";
     if (!commandsWithArgs.empty()) {
@@ -62,7 +62,7 @@ static void executeExternalCommand(std::string input) {
 
     }else {
         std::cout << input << ": not found" << "\n";
-        return;
+        return false;
     }
     std::vector<char*> charCommands = std::vector<char*>();
     for (auto& args : commandsWithArgs ) {
@@ -77,11 +77,12 @@ static void executeExternalCommand(std::string input) {
         }
     }else if (pid == -1){
         std::cout << "Failed to create process"<< std::endl;
+        return false;
     }else {
-        wait(NULL);
+        wait(nullptr);
     }
 
-
+    return true;
 
 
 }
@@ -104,8 +105,8 @@ int main(int argc, char **argv) {
         std::cout << "$ ";
         std::cout << std::unitbuf;
         std::cerr << std::unitbuf;
-
         std::getline(std::cin, input);
+
         if (input == "exit") {
             break;
         }
@@ -113,7 +114,11 @@ int main(int argc, char **argv) {
         std::unique_ptr<Command> command = parser->Parse(input);
         // Case where no command is found by the parser
         if (command == nullptr) {
-            executeExternalCommand(input);
+            bool success  = executeExternalCommand(input);
+            if (!success) {
+                std::cout << input << ": command not found" << "\n";
+
+            }
             std::cout << std::unitbuf;
             std::cerr << std::unitbuf;
 
@@ -125,6 +130,7 @@ int main(int argc, char **argv) {
                 break;
             }
         }
+
     }
   return 0;
 }

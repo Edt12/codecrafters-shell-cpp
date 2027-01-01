@@ -74,12 +74,15 @@ static bool executeExternalCommand(std::string input) {
     if (pid == 0) {
         if (execv(commandPath.c_str(),charCommands.data()) == -1) {
             std::cout << input << ": command not found" << "\n";
+            //127 status code for command not found
+            _exit(127);
         }
     }else if (pid == -1){
         std::cout << "Failed to create process"<< std::endl;
         return false;
     }else {
-        wait(nullptr);
+        int status;
+        waitpid(pid, &status, 0);
     }
 
     return true;
@@ -100,7 +103,7 @@ int main(int argc, char **argv) {
     //}
     while (true) {
 
-        std::string input;
+        std::string input = "";
 
         std::cout << "$ ";
         std::cout << std::unitbuf;
@@ -108,28 +111,26 @@ int main(int argc, char **argv) {
         std::getline(std::cin, input);
 
         if (input == "exit") {
+            std::cout << "exit triggered" << std::endl;
             break;
-        }
+        }else {
+            std::unique_ptr<Command> command = parser->Parse(input);
+            // Case where no command is found by the parser
+            if (command == nullptr) {
+                executeExternalCommand(input);
+                std::cout << std::unitbuf;
+                std::cerr << std::unitbuf;
 
-        std::unique_ptr<Command> command = parser->Parse(input);
-        // Case where no command is found by the parser
-        if (command == nullptr) {
-            bool success  = executeExternalCommand(input);
-            if (!success) {
-                std::cout << input << ": command not found" << "\n";
-
-            }
-            std::cout << std::unitbuf;
-            std::cerr << std::unitbuf;
-
-        } else {
-            ECommandStatus status = command->execute();
-            std::cout << std::unitbuf;
-            std::cerr << std::unitbuf;
-            if (status == STATUS_EXIT) {
-                break;
+            } else {
+                ECommandStatus status = command->execute();
+                std::cout << std::unitbuf;
+                std::cerr << std::unitbuf;
+                if (status == STATUS_EXIT) {
+                    break;
+                }
             }
         }
+
 
     }
   return 0;

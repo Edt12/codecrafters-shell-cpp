@@ -13,9 +13,7 @@ cd::~cd(){
     
 }
 ECommandStatus cd::execute(){
-    //TODO args are being parsed with space in front which is then breaking this command?
     std::filesystem::path path = this->args;
-    std::cout<<"cd:"<<path.string()<<std::endl;
     if (std::filesystem::exists(path)) {
         std::filesystem::current_path(path);
 

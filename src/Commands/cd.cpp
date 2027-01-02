@@ -18,7 +18,6 @@ ECommandStatus cd::execute(){
         std::filesystem::current_path(path);
 
     }else {
-        std::cout << "cd: " << path << ": No such file or directory" << std::endl;
         printf("cd: %s: No such file or directory", path.string().c_str());
     }
     return ECommandStatus::STATUS_SUCCESS;

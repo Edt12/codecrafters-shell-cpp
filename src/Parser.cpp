@@ -8,7 +8,7 @@ Parser::Parser(int maxCommandLength) {
 
 // Finds the actual command this is fed to the parse function to execute it
 std::unique_ptr<Command> Parser::parseCommand(std::string input) {
-  // function which then instanciates the command object
+  // function which then instantiates the command object
   std::unique_ptr<Command> (*command)(void) = nullptr;
   while (currentCommandLength <= this->maxCommandLength) {
     if (commands.find(input.substr(0, currentCommandLength)) != commands.end()) {
@@ -46,7 +46,7 @@ std::unique_ptr<Command> Parser::Parse(std::string input) {
   //  accept them
   if (hasArgs *commandWithArgs = dynamic_cast<hasArgs *>(outputCommand.get())) {
     // plus 1 so we exclude the space between command line arguments
-    commandWithArgs->setArgs(input.substr(currentCommandLength));
+    commandWithArgs->setArgs(input.substr(currentCommandLength + 1));
   }
   // reset currentCommandLength attribute to defualt value in this case 2
   currentCommandLength = 2;
